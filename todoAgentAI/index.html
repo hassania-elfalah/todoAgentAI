@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI To-Do List Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI To-Do List Generator</h1>
+            <p class="subtitle">Décrivez votre objectif et l'IA créera votre plan d'action</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="input-group">
+                    <textarea 
+                        id="promptInput" 
+                        placeholder="Ex: Je veux apprendre React, Créer un site web portfolio, Organiser un voyage à Paris..."
+                        rows="3"
+                    ></textarea>
+                    <button id="generateBtn" class="btn-primary">
+                        <span class="btn-text">Générer ma liste</span>
+                        <span class="btn-icon">✨</span>
+                    </button>
+                </div>
+                <div id="errorMessage" class="error-message hidden"></div>
+            </div>
+
+            <div id="loadingSpinner" class="loading-spinner hidden">
+                <div class="spinner"></div>
+                <p>L'IA analyse votre demande...</p>
+            </div>
+
+            <div id="todoContainer" class="todo-container hidden">
+                <div class="todo-header">
+                    <h2 id="todoTitle">Votre plan d'action</h2>
+                    <button id="clearBtn" class="btn-secondary">Effacer tout</button>
+                </div>
+                <ul id="todoList" class="todo-list"></ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by <strong>AI Agent To Do List</strong></p>
+        </footer>
+    </div>
+
+    <script src="gemini-service.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
